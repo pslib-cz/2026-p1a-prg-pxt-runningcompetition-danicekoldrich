@@ -1,9 +1,21 @@
-radio.setFrequencyBand(0); //0-83
-radio.setTransmitPower(4); //0-7 dBm
+type States = "end" | "ready" | "running"
+let state: States = "end"
+let Light = 0
 
-radio.setGroup(0); //0-255
+Light = input.lightLevel()
 
-type States = "ready" | "running" | "finish";
-let state: States = "ready";
+radio.setFrequencyBand(37)
+radio.setTransmitPower(4)
 
-//todo
+radio.setGroup(240)
+
+input.onButtonPressed(Button.A, function () {
+    radio.sendValue("End", control.millis())
+})
+
+
+radio.onReceivedValue(function (name: string, value: number) {
+    if (name === "Start") {
+
+    }
+})
